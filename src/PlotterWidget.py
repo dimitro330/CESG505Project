@@ -1,5 +1,5 @@
 from PyQt6.QtWidgets import QFrame, QGridLayout, QPushButton, QLineEdit
-from Plotter import *
+from src.Plotter import *
 import numpy as np
 
 class PlotterWidget(QFrame):
