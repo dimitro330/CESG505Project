@@ -30,5 +30,5 @@ class MainApplication(QFrame):
         self.partinput.pltsig.connect(self.plt_btn_clicked) # when plot button from partinput is clicked
 
     def plt_btn_clicked(self,shapes): # send signal to plotter to plot section from input parts
-        self.plotter.SectionPlot()
+        self.plotter.SectionPlot(shapes) # calls SectionPlot to read the shape input data and plot the section
 

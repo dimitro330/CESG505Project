@@ -61,7 +61,6 @@ class PartInput(QWidget):
             self.Shapnum = num
 
     def plt_btn_clicked(self,shapes): # emit signal to MainApplication for when plot button from Parts() is clicked. Also receives the dictionary of shapes
-        print(shapes)
         self.pltsig.emit(shapes)
     
 if __name__ == '__main__': # widget test function
