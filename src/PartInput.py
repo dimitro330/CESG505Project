@@ -1,11 +1,15 @@
 from ast import Num
 from PyQt6.QtWidgets import QWidget, QGridLayout, QPushButton, QLabel, QLineEdit, QMessageBox
+from PyQt6.QtCore import pyqtSignal
 from Parts import *
 
 # This class object will receive user input on how many standard parts are needed to create a custom section
 # There will also be a plot button to plot the input parts data once complete
 
 class PartInput(QWidget):
+
+    pltsig = pyqtSignal(dict) # signal for when plot button from Parts() is clicked. Emits a dict as well
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.Shapnum = 0
@@ -25,9 +29,11 @@ class PartInput(QWidget):
         # create template widget for inputting parts
         self.Parts = Parts(self.Shapnum)
         self.lyt.addWidget(self.Parts,2,0,1,5)
+        self.Parts.hide() # hide Parts() at initialization
     
     def createConnections(self): # create any button connections
         self.ok_btn.clicked.connect(self.ok_btn_clicked) # when OK button is clicked
+        self.Parts.pltsig.connect(self.plt_btn_clicked) # when plot button from Parts() is clicked
     
     def ok_btn_clicked(self): # check number of shapes input and resets the Parts widget
         try:
@@ -38,6 +44,8 @@ class PartInput(QWidget):
             QMessageBox.warning(self, "Invalid Input", "Please enter a positive whole number.")
             return
 
+        self.Parts.show() # show Parts() if not already shown
+
         if num != self.Shapnum: # only perform the reset if the input number is different from previous input
             # Create a new Parts widget
             new_Parts = Parts(num)
@@ -46,11 +54,15 @@ class PartInput(QWidget):
             # Delete the previous Parts widget and update the reference
             self.Parts.deleteLater()
             self.Parts = new_Parts
+            self.Parts.pltsig.connect(self.plt_btn_clicked)  # re-create the connection
             # Resize the window to fit the new grid
             self.adjustSize()
             # reset the new input value
             self.Shapnum = num
-        
+
+    def plt_btn_clicked(self,shapes): # emit signal to MainApplication for when plot button from Parts() is clicked. Also receives the dictionary of shapes
+        print(shapes)
+        self.pltsig.emit(shapes)
     
 if __name__ == '__main__': # widget test function
     import sys

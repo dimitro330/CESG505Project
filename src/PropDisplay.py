@@ -23,7 +23,8 @@ class PropDisplay(QFrame): # Will be based on a QFrame
         self.btn.clicked.connect(self.on_clicked)
     
     def on_clicked(self): # exports the data to csv when button is pressed
-        print("clicked")
+        #print("clicked")
+        pass
 
 
 if __name__ == '__main__': # test function

@@ -13,6 +13,7 @@ class MainApplication(QFrame):
     def __init__(self, parent=None):
         super(MainApplication, self).__init__(parent)
         self.initUI()
+        self.createConnections()
 
     def initUI(self):
         widget = QWidget()
@@ -21,7 +22,13 @@ class MainApplication(QFrame):
         self.propdisplay = PropDisplay()
 
         lyt = QHBoxLayout(self) # create horizontal layout to set the three main widgets
-        lyt.addWidget(self.partinput)
-        lyt.addWidget(self.plotter)
-        lyt.addWidget(self.propdisplay)
+        lyt.addWidget(self.partinput) # left widget for inputting parts
+        lyt.addWidget(self.plotter) # center widget to display section plot
+        lyt.addWidget(self.propdisplay) # right widget to display section properties
+
+    def createConnections(self):
+        self.partinput.pltsig.connect(self.plt_btn_clicked) # when plot button from partinput is clicked
+
+    def plt_btn_clicked(self,shapes): # send signal to plotter to plot section from input parts
+        self.plotter.SectionPlot()
 

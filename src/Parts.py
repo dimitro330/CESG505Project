@@ -7,7 +7,7 @@ from PyQt6.QtCore import pyqtSignal
 
 class Parts(QWidget):
 
-    reset = pyqtSignal() # signal for when Parts need to be reset
+    pltsig = pyqtSignal(dict) # signal for when plot button is clicked
 
     def __init__(self, Shapnum=0, parent=None):
         super().__init__(parent)
@@ -51,17 +51,30 @@ class Parts(QWidget):
             lyt.addWidget(self.clr_btn[i],i+1,4)
 
         # create Plot button to generate section and plot in plotter
-        plot_btn = QPushButton("Plot")
-        lyt.addWidget(plot_btn,self.Shapnum+1,4)
+        self.plot_btn = QPushButton("Plot")
+        lyt.addWidget(self.plot_btn,self.Shapnum+1,4)
         
     def createConnections(self): # create a clicked connection for each clr button
         for idx, btn in enumerate(self.clr_btn):
             btn.clicked.connect(lambda checked=False, i=idx: self.clr_btn_clicked(i))
+        self.plot_btn.clicked.connect(self.plt_btn_clicked)
     
     def clr_btn_clicked(self,idx): # function that clears the respective row's input. Receives the index for that row's QLineEdits
         self.LE_refPt[idx].clear()
         self.LE_dims[idx].clear()
         self.LE_param[idx].clear()
+
+    def plt_btn_clicked(self): # function to emit pltsig when plot button is clicked. Also transmit a dictionary of all the input shapes
+        shapes = {} # dictionary of shapes
+        for i in range(self.Shapnum): # run through all available shape inputs
+            shape_name = "shape"+str(i)
+            shapes[shape_name] = [self.CB_Shape[i].currentText(), # store input data of each shape
+                                  self.LE_refPt[i].text(),
+                                  self.LE_dims[i].text(),
+                                  self.LE_param[i].text()]
+
+        self.pltsig.emit(shapes) # emit pltsig with dictionary of shapes
+
     
 if __name__ == '__main__': # widget test function
     import sys

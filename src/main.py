@@ -8,7 +8,6 @@ def main():
 
     app = MainApplication()
     app.show()
-    print("test")
     sys.exit(qapp.exec())
 
 if __name__ == "__main__":
