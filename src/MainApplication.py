@@ -51,6 +51,8 @@ class MainApplication(QMainWindow):
 
     def createConnections(self):
         self.partinput.pltsig.connect(self.plt_btn_clicked) # when plot button from partinput is clicked
+        self.plotter.pngsig.connect(self.pngstat)
+        self.plotter.pdfsig.connect(self.pdfstat)
 
     def plt_btn_clicked(self,shapes): # send signal to plotter to plot section from input parts
         self.plotter.SectionPlot(shapes) # calls SectionPlot to read the shape input data and plot the section
@@ -63,4 +65,10 @@ class MainApplication(QMainWindow):
         else: # if not visible, show the widget and change the name of the widget
             self.propdisplay.show()
             self.dispProp.setText("Hide Section Properties")
+
+    def pngstat(self): # display status when export is complete
+        self.statusBar().showMessage("Exported to PNG")
+
+    def pdfstat(self):  # display status when export is complete
+        self.statusBar().showMessage("Exported to PDF")
 

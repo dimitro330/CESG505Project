@@ -13,7 +13,8 @@ import numpy as np
 import random
 
 class PlotterWidget(QFrame):
-
+    pngsig = pyqtSignal()
+    pdfsig = pyqtSignal()
     def __init__(self, parent=None):
         super().__init__(parent)
         self.initUI()
@@ -43,9 +44,11 @@ class PlotterWidget(QFrame):
 
     def png_btn_clicked(self): # generates a png of the plotted figure when Export to PNG button is clicked
         self.canvas.savePNG()
+        self.pngsig.emit() # send signal once export to PNG is complete
 
     def pdf_btn_clicked(self): # generates a pdf of the plotted figure when Export to PDF button is clicked
         self.canvas.savePDF()
+        self.pdfsig.emit() # send signal once export to PDF is complete
 
     def BuildCS(self,shape_data):
         self.section = CrossSection("Section") # reset CrossSection() object
