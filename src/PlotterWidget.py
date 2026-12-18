@@ -33,7 +33,6 @@ class PlotterWidget(QFrame):
     def createConnections(self):
         self.expPNG.clicked.connect(self.png_btn_clicked)
         self.expPDF.clicked.connect(self.pdf_btn_clicked)
-        self.propbtn.clicked.connect(self.prop_btn_clicked)
 
     # Produce the section plot
     def SectionPlot(self,shape_data):
@@ -47,9 +46,6 @@ class PlotterWidget(QFrame):
 
     def pdf_btn_clicked(self): # generates a pdf of the plotted figure when Export to PDF button is clicked
         self.canvas.savePDF()
-
-    def prop_btn_clicked(self):
-        self.btnpress.emit() # emit signal when display sect prop button is pressed
 
     def BuildCS(self,shape_data):
         self.section = CrossSection("Section") # reset CrossSection() object

@@ -34,11 +34,20 @@ class MainApplication(QMainWindow):
 
         self.statusBar().showMessage("Ready") # set an initial message in the status bar
 
-        # add a menu bar
-        tools = self.menuBar().addMenu("Views")
+        # add a menu bar for showing/hiding propdisplay
+        view = self.menuBar().addMenu("Views")
         self.dispProp = QAction("Display Section Properties",self)
         self.dispProp.triggered.connect(self.toggle_prop)
-        tools.addAction(self.dispProp)
+        view.addAction(self.dispProp)
+
+        # add a menu for exporting to PNG or PDF from the functions from plotter
+        fil = self.menuBar().addMenu("File")
+        expPNG = QAction("Export Plot to PNG",self)
+        expPNG.triggered.connect(self.plotter.png_btn_clicked)
+        fil.addAction(expPNG)
+        expPDF = QAction("Export Plot to PDF",self)
+        expPDF.triggered.connect(self.plotter.pdf_btn_clicked)
+        fil.addAction(expPDF)
 
     def createConnections(self):
         self.partinput.pltsig.connect(self.plt_btn_clicked) # when plot button from partinput is clicked
