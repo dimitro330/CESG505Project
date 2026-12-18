@@ -35,6 +35,7 @@ class CrossSection:
                      "theta": ''}
 
     def addPart(self, shape): # adds shape to the instance
+        shape.draw() # have the shape generate it's x & y-coordinates
         self.shapes.append(shape) # adds the shape to the shapes list
 
     def get_name(self):

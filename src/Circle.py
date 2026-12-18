@@ -17,7 +17,7 @@ Circle class
 - EIyy(): computes the flexural rigidity along the yy-axis (Note this is the same as EIxx)
 - EIxy(): computes the flexural rigidity along the xy-axis (Note this is the same as EIxx)
 - part_properties(): returns a dictionary of the section properties of the circle
-- draw(ax): draws the circle from a given axis as the input
+- draw(): creates the x & y-coordinate to plot the circle
 - maxmin(): returns a list of maximum and minimum x & y coordinate values of the shape
 '''
 
@@ -63,7 +63,7 @@ class Circle:
                       "EIxy": self.EIxy()}
         return self.props
 
-    def draw(self, ax):
+    def draw(self):
         # starting point is the bottom. This will be at the same x-coordinate but
         # a y-coordinate of the center point minus radius
         pt = [self.refPt[0],self.refPt[1]-self.D/2]
@@ -79,17 +79,6 @@ class Circle:
             self.x.append(pt[0])
             self.y.append(pt[1])
             v.rotate(2*pi/N) # rotate the vector for the next point
-
-        # plots the circle depending on additional kwargs input for plotting
-        if self.color and self.fill:
-            ax.fill(self.x, self.y, color=self.fill)
-            ax.plot(self.x, self.y, color=self.color, lw=1)
-        elif self.fill:
-            ax.fill(self.x, self.y, color=self.fill, lw=1)
-        elif self.color:
-            ax.plot(self.x, self.y, color=self.color, lw=1)
-        else:
-            ax.plot(self.x, self.y, lw=1)
 
     def maxmin(self): # returns values for use in plotting string axis of the composite cross-section
         return (max(self.x),min(self.x),max(self.y),min(self.y)) # returns the max & min values in a tuple

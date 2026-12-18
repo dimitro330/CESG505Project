@@ -18,7 +18,7 @@ Rectangle class
 - EIyy(): computes the flexural rigidity along the yy-axis
 - EIxy(): computes the flexural rigidity along the xy-axis
 - part_properties(): returns a dictionary of the section properties of the rectangle
-- draw(ax): draws the rectangle from a given axis as the input
+- draw(): creates the x & y-coordinates to draw the rectangle
 - maxmin(): returns a list of maximum and minimum x & y coordinate values of the shape
 '''
 
@@ -65,7 +65,7 @@ class Rectangle:
                       "EIxy": self.EIxy()}
         return self.props
 
-    def draw(self, ax):
+    def draw(self):
         pt = self.refPt # starting point is the top left (ref point)
         v = Vector(self.dims[0], 0) # start with the top horizontal (width, B)
         # add first point to x & y
@@ -84,20 +84,6 @@ class Rectangle:
             else: # if odd number, rescale v to have a magnitude of B
                 v.rescale(self.dims[0])
             v.rotate(-2*pi/N) # rotate the vector for the next point
-
-        # plots the rectangle depending on additional kwargs input for plotting
-        if self.color and self.fill:
-            ax.fill(self.x,self.y,color=self.fill)
-            ax.plot(self.x,self.y,color=self.color,lw=1)
-        elif self.fill:
-            ax.fill(self.x,self.y,color=self.fill,lw=1)
-        elif self.color:
-            ax.plot(self.x,self.y,color=self.color,lw=1)
-        else:
-            ax.plot(self.x,self.y,lw=1)
-
-        # plot centroid of the part
-        ax.plot(self.center()[0],self.center()[1],'x',c='blue')
 
     def maxmin(self): # returns values for use in plotting string axis of the composite cross-section
         return (max(self.x),min(self.x),max(self.y),min(self.y)) # returns the max & min values in a tuple

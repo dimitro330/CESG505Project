@@ -10,7 +10,6 @@ import random
 class PlotterWidget(QFrame):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.section = CrossSection("Section")
         self.initUI()
         self.createConnections()
 
@@ -32,11 +31,9 @@ class PlotterWidget(QFrame):
     # Produce the section plot
     def SectionPlot(self,shape_data):
         self.canvas.clear() # clears the object's axes
-        # call BuildCS() to build a CrossSection() object from shape_data
+        # call BuildCS() to build a CrossSection() object from shape_data and to plot
         self.BuildCS(shape_data)
-        t = np.linspace(0, 10, 501)
-        y = np.sin(random.randint(1,5)*t)
-        self.canvas.plot(t,y)
+        #print(shape_data)
         self.canvas.redraw() # non-blocking canvas redraw
 
     def png_btn_clicked(self): # generates a png of the plotted figure when Export to PNG button is clicked
@@ -46,19 +43,24 @@ class PlotterWidget(QFrame):
         self.canvas.savePDF()
 
     def BuildCS(self,shape_data):
-        for key in shape_data: # go through each key to determine each shape and it's input and addPart to self.section
+        self.section = CrossSection("Section") # reset CrossSection() object
+        i = 0
+        for key, values in shape_data.items(): # go through each key to determine each shape and it's input and addPart to self.section
+
+            s = values[0] # shape type
             # obtain (x,y) for refPt of each shape
-            refPt = shape_data[key][1].strip("()").split(",")
+            refPt = values[1].strip("()").split(",")
             if len(refPt) != 2: # check if input is incorrect
                 # use default value if input is invalid
                 refPt = (0, 0)
                 param = 0
-            else:
+            else: # extract refPt & param if input is valid
                 x, y = map(float, refPt)
                 refPt = (x,y) # convert to a tuple
-
-            if key == "Rectangle": # add Rectangle() to the CrossSection()
-                dims = shape_data[key][2].strip("()").split(",") # obtain (b,h) for dims of each shape
+                param = {"E":float(values[3])}
+            # check which shape type is each shape input
+            if s == "Rectangle": # add Rectangle() to the CrossSection()
+                dims = values[2].strip("()").split(",") # obtain (b,h) for dims of each shape
                 if len(dims) != 2: # check if input is incorrect
                     # use default value if input is invalid
                     dims = (0, 0)
@@ -66,16 +68,23 @@ class PlotterWidget(QFrame):
                     b, h = map(float, dims)
                     dims = (b,h) # convert to a tuple
                 self.section.addPart(Rectangle(refPt,dims,param))
-            elif key == "Circle": # add Circle() to the CrossSection()
-                dims = shape_data[key][2].strip("()").split(",") # obtain D for dims of each shape
-                if len(refPt) != 1: # check if input is incorrect
+
+            elif s == "Circle": # add Circle() to the CrossSection()
+                dims = values[2].strip("()").split(",") # obtain D for dims of each shape
+                if len(dims) != 1: # check if input is incorrect
                     # use default value if input is invalid
                     dims = 0
                 else:
-                    D = float(dims)
-                    dims = D # convert to a tuple
+                    dims = float(dims[0]) # convert to a float
+                print(dims)
                 self.section.addPart(Circle(refPt,dims,param))
+            #self.section.shapes[i].draw() # create x & y-coordinate for each added shape
+            self.canvas.fill(self.section.shapes[i].x, self.section.shapes[i].y) # plot the shape
+            self.canvas.plot(self.section.shapes[i].center()[0],self.section.shapes[i].center()[1],'x') # plot centroid of the shape
+            i += 1
 
+    def sectProp(self): # calculates and returns the section properties from self.section
+        return self.section.section_properties()
 
 if __name__ == '__main__':
     import sys

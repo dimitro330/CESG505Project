@@ -14,13 +14,19 @@ class Plotter(QWidget):
         layout.addWidget(self._canvas)
 
     def plot(self, x, y, style='-', **kwargs):
-        return self._ax.plot(x, y, style, **kwargs)
+        self._ax.plot(x, y, style, c='blue',**kwargs)
+        self._ax.set_aspect('equal')
+
+    def fill(self, x, y, style='-', **kwargs): # plot with a fill and border
+        self._ax.fill(x, y, style, c='cyan', **kwargs)
+        self._ax.plot(x, y, style, c='blue', lw=1,**kwargs)
+        self._ax.set_aspect('equal')
 
     def clear(self): # clears self._ax
-        return self._ax.clear()
+        self._ax.clear()
 
     def redraw(self): # redraws the plot
-        return self._canvas.draw_idle()
+        self._canvas.draw_idle()
 
     def savePNG(self): # saves the figure to PNG
         self._canvas.figure.savefig("plot.png", dpi=300, bbox_inches="tight")

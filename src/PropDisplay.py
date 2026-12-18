@@ -26,6 +26,19 @@ class PropDisplay(QFrame): # Will be based on a QFrame
         #print("clicked")
         pass
 
+    def display(self, sectprop): # displays the section properties in the TextBrowser
+        prop = f"""
+Xc     = {sectprop["Xc"]:.3f}
+Yc     = {sectprop["Yc"]:.3f}
+EA     = {sectprop["EA"]:.3f}
+EIxx   = {sectprop["EIxx"]:.3f}
+EIyy   = {sectprop["EIyy"]:.3f}
+EIxy   = {sectprop["EIxy"]:.3f}
+EI1    = {sectprop["EI1"]:.3f}
+EI2    = {sectprop["EI2"]:.3f}
+theta  = {sectprop["theta"]:.3f}
+"""
+        self.propdisplay.setText(prop)
 
 if __name__ == '__main__': # test function
     import sys
