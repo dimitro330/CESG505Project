@@ -76,7 +76,7 @@ class Triangle:
         return (max(self.x),min(self.x),max(self.y),min(self.y)) # returns the max & min values in a tuple
 
 if __name__ == "__main__": # test function to run inside the class python code
-    rect = Rectangle((1,0),(1,2),{"E":29000,"v":0.02})
-    print(rect.part_properties())
+    tri = Triangle((1,0),(1,2),{"E":29000,"v":0.02})
+    print(tri.part_properties())
 
 

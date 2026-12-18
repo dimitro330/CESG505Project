@@ -20,6 +20,7 @@ class MainApplication(QFrame):
         self.partinput = PartInput()
         self.plotter = PlotterWidget()
         self.propdisplay = PropDisplay()
+        self.propdisplay.hide() # initially hide the property display
 
         lyt = QHBoxLayout(self) # create horizontal layout to set the three main widgets
         lyt.addWidget(self.partinput) # left widget for inputting parts

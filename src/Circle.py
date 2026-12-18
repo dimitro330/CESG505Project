@@ -25,7 +25,7 @@ class Circle:
     def __init__(self, refPt, D, params, **kwargs): # define class variables
         self.ID = "Circle"
         self.refPt = refPt # (x,y) tuple
-        self.D = D # diameter
+        self.dims = D # diameter
         self.params = params # material prop dictionary
         self.x = []  # list of x-coordinates for plotting the shape
         self.y = []  # list of y-coordinates for plotting the shape
@@ -45,10 +45,10 @@ class Circle:
         return (x,y) # return x-y coordinate of the center
 
     def EA(self):
-        return self.params["E"] * pi * self.D**2 / 4 # returns E * pi * D^2 / 4
+        return self.params["E"] * pi * self.dims**2 / 4 # returns E * pi * D^2 / 4
 
     def EIxx(self):
-        return self.params["E"] * pi * self.D**4 / 64  # returns E * pi * D^4 / 64
+        return self.params["E"] * pi * self.dims**4 / 64  # returns E * pi * D^4 / 64
 
     def EIyy(self):
         return self.EIxx()  # returns same value as EIxx
@@ -67,8 +67,8 @@ class Circle:
     def draw(self):
         # starting point is the bottom. This will be at the same x-coordinate but
         # a y-coordinate of the center point minus radius
-        pt = [self.refPt[0],self.refPt[1]-self.D/2]
-        v = Vector(self.D*pi/180, 0) # start with the bottom horizontal. Also convert input diameter to the length of the vector
+        pt = [self.refPt[0],self.refPt[1]-self.dims/2]
+        v = Vector(self.dims*pi/180, 0) # start with the bottom horizontal. Also convert input diameter to the length of the vector
         # add first point to x & y
         self.x.append(pt[0])
         self.y.append(pt[1])
@@ -85,5 +85,5 @@ class Circle:
         return (max(self.x),min(self.x),max(self.y),min(self.y)) # returns the max & min values in a tuple
 
 if __name__ == "__main__": # test function to run inside the class python code
-    bar = Bar((0,0),2,{"E":29000,"v":0.02})
+    bar = Circle((0,0),2,{"E":29000,"v":0.02})
     print(bar.part_properties())
