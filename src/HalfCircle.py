@@ -65,6 +65,7 @@ class HalfCircle:
         self.x.append(pt[0])
         self.y.append(pt[1])
 
+        # plot the arc
         if self.dims[1] >= 0:
             v = Vector(self.dims[0] * pi / 360,pi/2)  # start with the bottom horizontal. Also convert input diameter to the length of the vector
         else:

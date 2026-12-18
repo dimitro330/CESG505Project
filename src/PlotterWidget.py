@@ -9,6 +9,7 @@ from Circle import *
 from Triangle import *
 from Trapezoid import *
 from HalfCircle import *
+from QuarterCircle import *
 import numpy as np
 import random
 
@@ -114,6 +115,16 @@ class PlotterWidget(QFrame):
                     d, direc = map(float, dims)
                     dims = (d, direc)  # convert to a tuple
                     self.section.addPart(HalfCircle(refPt,dims,param))
+
+            elif s == "1/4 Circle": # add QuarterCircle() to the CrossSection()
+                dims = values[2].strip("()").split(",") # obtain (D,quad) for dims of each shape
+                if not dims or len(dims) != 2: # check if input is incorrect
+                    # use default value if input is invalid
+                    dims = (0,0)
+                else: # only add part if inputs are valid
+                    d, quad = map(float, dims)
+                    dims = (d, quad)  # convert to a tuple
+                    self.section.addPart(QuarterCircle(refPt,dims,param))
 
             self.canvas.fill(self.section.shapes[i].x, self.section.shapes[i].y) # plot the shape
             self.canvas.plot(self.section.shapes[i].center()[0],self.section.shapes[i].center()[1],'x',c='red') # plot centroid of the shape

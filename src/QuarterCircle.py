@@ -37,7 +37,7 @@ class QuarterCircle:
                 y = self.refPt[1] + 4 / 3 * self.dims[0] / 2 / pi  # y-coordinate of the center
             else:
                 y = self.refPt[1] - 4 / 3 * self.dims[0] / 2 / pi
-        elif self.dims[1] in (3,4) # if in quadrant 3 or 4 (-ve x)
+        elif self.dims[1] in (3,4): # if in quadrant 3 or 4 (-ve x)
             x = self.refPt[0] - 4 / 3 * self.dims[0] / 2 / pi
             if self.dims[1] == 4:  # if in quadrant 1 (+ve y)
                 y = self.refPt[1] + 4/3*self.dims[0]/2/pi
@@ -74,31 +74,39 @@ class QuarterCircle:
         # add first point to x & y
         self.x.append(self.refPt[0])
         self.y.append(self.refPt[1])
-        # next point is the start of the arc
-        pt = [self.refPt[0] + self.dims[0] / 2, self.refPt[1]]
-        # add first point to x & y
+        # next point is the start of the arc and always at the point so it plots counter-clockwise
+        if self.dims[1] == 1: # if in quadrant 1
+            pt = [self.refPt[0] + self.dims[0] / 2, self.refPt[1]]
+        elif self.dims[1] == 2: # if in quadrant 2
+            pt = [self.refPt[0], self.refPt[1] - self.dims[0] / 2]
+        elif self.dims[1] == 3: # if in quadrant 3
+            pt = [self.refPt[0] - self.dims[0] / 2, self.refPt[1]]
+        elif self.dims[1] == 4:  # if in quadrant 4
+            pt = [self.refPt[0], self.refPt[1] + self.dims[0] / 2]
+        # add next point to x & y
         self.x.append(pt[0])
         self.y.append(pt[1])
 
-        if self.dims[1] >= 0:
-            v = Vector(self.dims[0] * pi / 360,pi/2)  # start with the bottom horizontal. Also convert input diameter to the length of the vector
-        else:
-            v = Vector(self.dims[0] * pi / 360, -pi/2)
+        # plot the arc in the counter-clockwise direction
+        if self.dims[1] == 1: # if in quadrant 1
+            v = Vector(self.dims[0] * pi / 720,pi/2) # facing +ve y
+        elif self.dims[1] == 2: # if in quadrant 2
+            v = Vector(self.dims[0] * pi / 720, 0)  # facing +ve x
+        elif self.dims[1] == 3: # if in quadrant 3
+            v = Vector(self.dims[0] * pi / 720, -pi/2)  # facing -ve y
+        elif self.dims[1] == 4:  # if in quadrant 4
+            v = Vector(self.dims[0] * pi / 720, pi)  # facing -ve x
 
         N = 180 # large number of sides to create a polygon that looks like a quarter-circle
-        for i in range(N+1): # run through all sides of the polygon ("quarter-circle")
+        for i in range(N): # run through all sides of the polygon ("quarter-circle")
             pt = v.move(pt) # moves to the next point of the polygon ("quarter-circle")
             # save new point to x & y
             self.x.append(pt[0])
             self.y.append(pt[1])
-            if self.dims[1] >= 0:
-                v.rotate(pi/N) # rotate the vector for the next point
-            else:
-                v.rotate(-pi/N)
-        pt = [self.refPt[0] + self.dims[0] / 2, self.refPt[1]]
-        # add last point to x & y
-        self.x.append(pt[0])
-        self.y.append(pt[1])
+            v.rotate(pi/N/2) # rotate the vector for the next point
+        # add last point to x & y (back to refPt)
+        self.x.append(self.refPt[0])
+        self.y.append(self.refPt[1])
 
     def maxmin(self): # returns values for use in plotting string axis of the composite cross-section
         return (max(self.x),min(self.x),max(self.y),min(self.y)) # returns the max & min values in a tuple
