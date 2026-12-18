@@ -6,7 +6,7 @@ Rectangle class
 * This class will create an instance a rectangular shape that can be added to the CrossSection() class
 
 * This class has the input parameters:
-- refPt: (X,Y) coordinate in a tuple
+- refPt: (X,Y) coordinate in a tuple of the bottom left corner
 - dims: (B,H) width and height of the rectangle in a tuple
 - params: a dictionary defining any parameters by the material description. Should have at least E (Young's Modulus)
 - kwargs: additional keyword arguments possible for alter plotting options
@@ -43,7 +43,7 @@ class Rectangle:
 
     def center(self):
         x = self.refPt[0] + self.dims[0]/2 # x-coordinate of the center
-        y = self.refPt[1] - self.dims[1]/2 # y-coordinate of the center
+        y = self.refPt[1] + self.dims[1]/2 # y-coordinate of the center
         return (x,y) # return x-y coordinate of the center
 
     def EA(self):
@@ -67,8 +67,8 @@ class Rectangle:
         return self.props
 
     def draw(self):
-        pt = self.refPt # starting point is the top left (ref point)
-        v = Vector(self.dims[0], 0) # start with the top horizontal (width, B)
+        pt = self.refPt # starting point is the bottom left (ref point)
+        v = Vector(self.dims[0], 0) # start with the bottom horizontal (width, B)
         # add first point to x & y
         self.x.append(pt[0])
         self.y.append(pt[1])
@@ -84,7 +84,7 @@ class Rectangle:
                 v.rescale(self.dims[1])
             else: # if odd number, rescale v to have a magnitude of B
                 v.rescale(self.dims[0])
-            v.rotate(-2*pi/N) # rotate the vector for the next point
+            v.rotate(2*pi/N) # rotate the vector for the next point
 
     def maxmin(self): # returns values for use in plotting string axis of the composite cross-section
         return (max(self.x),min(self.x),max(self.y),min(self.y)) # returns the max & min values in a tuple

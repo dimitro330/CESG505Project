@@ -6,6 +6,7 @@ from src.Plotter import *
 from Rectangle import *
 from Circle import *
 from Triangle import *
+from Trapezoid import *
 import numpy as np
 import random
 
@@ -87,6 +88,17 @@ class PlotterWidget(QFrame):
                     b, h = map(float, dims)
                     dims = (b, h)  # convert to a tuple
                     self.section.addPart(Triangle(refPt,dims,param))
+
+            elif s == "Trapezoid": # add Trapezoid() to the CrossSection()
+                dims = values[2].strip("()").split(",") # obtain (A,B,H) for dims of each shape
+                if not dims or len(dims) != 3: # check if input is incorrect
+                    # use default value if input is invalid
+                    dims = (0,0,0)
+                else: # only add part if inputs are valid
+                    a, b, h = map(float, dims)
+                    dims = (a, b, h)  # convert to a tuple
+                    self.section.addPart(Trapezoid(refPt,dims,param))
+
             self.canvas.fill(self.section.shapes[i].x, self.section.shapes[i].y) # plot the shape
             self.canvas.plot(self.section.shapes[i].center()[0],self.section.shapes[i].center()[1],'x',c='red') # plot centroid of the shape
             i += 1
