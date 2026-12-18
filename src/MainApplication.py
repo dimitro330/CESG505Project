@@ -22,6 +22,7 @@ class MainApplication(QMainWindow):
         self.plotter = PlotterWidget()
         self.propdisplay = PropDisplay()
         self.propdisplay.hide() # initially hide the property display
+        self.setWindowTitle("Section Model Application") # title of the app
 
         lyt = QHBoxLayout(widget) # create horizontal layout to set the three main widgets
         lyt.setContentsMargins(0, 0, 0, 0)
