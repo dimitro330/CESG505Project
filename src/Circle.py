@@ -23,6 +23,7 @@ Circle class
 
 class Circle:
     def __init__(self, refPt, D, params, **kwargs): # define class variables
+        self.ID = "Circle"
         self.refPt = refPt # (x,y) tuple
         self.D = D # diameter
         self.params = params # material prop dictionary

@@ -5,6 +5,7 @@ from src.CrossSection import CrossSection
 from src.Plotter import *
 from Rectangle import *
 from Circle import *
+from Triangle import *
 import numpy as np
 import random
 
@@ -49,7 +50,7 @@ class PlotterWidget(QFrame):
             s = values[0] # shape type
             # obtain (x,y) for refPt of each shape
             refPt = values[1].strip("()").split(",")
-            if len(refPt) != 2: # check if input is incorrect
+            if not refPt or len(refPt) != 2: # check if input is incorrect
                 # use default value if input is invalid
                 refPt = (0, 0)
                 param = 0
@@ -60,22 +61,32 @@ class PlotterWidget(QFrame):
             # check which shape type is each shape input
             if s == "Rectangle": # add Rectangle() to the CrossSection()
                 dims = values[2].strip("()").split(",") # obtain (b,h) for dims of each shape
-                if len(dims) != 2: # check if input is incorrect
+                if not dims or len(dims) != 2: # check if input is incorrect
                     # use default value if input is invalid
                     dims = (0, 0)
-                else:
+                else: # only add part if inputs are valid
                     b, h = map(float, dims)
                     dims = (b,h) # convert to a tuple
-                self.section.addPart(Rectangle(refPt,dims,param))
+                    self.section.addPart(Rectangle(refPt,dims,param))
 
             elif s == "Circle": # add Circle() to the CrossSection()
                 dims = values[2].strip("()").split(",") # obtain D for dims of each shape
-                if len(dims) != 1: # check if input is incorrect
+                if not dims or len(dims) != 1: # check if input is incorrect
                     # use default value if input is invalid
                     dims = 0
-                else:
+                else: # only add part if inputs are valid
                     dims = float(dims[0]) # convert to a float
-                self.section.addPart(Circle(refPt,dims,param))
+                    self.section.addPart(Circle(refPt,dims,param))
+
+            elif s == "Triangle": # add Triangle() to the CrossSection()
+                dims = values[2].strip("()").split(",") # obtain (B,H) for dims of each shape
+                if not dims or len(dims) != 2: # check if input is incorrect
+                    # use default value if input is invalid
+                    dims = (0,0)
+                else: # only add part if inputs are valid
+                    b, h = map(float, dims)
+                    dims = (b, h)  # convert to a tuple
+                    self.section.addPart(Triangle(refPt,dims,param))
             self.canvas.fill(self.section.shapes[i].x, self.section.shapes[i].y) # plot the shape
             self.canvas.plot(self.section.shapes[i].center()[0],self.section.shapes[i].center()[1],'x',c='red') # plot centroid of the shape
             i += 1
@@ -133,8 +144,8 @@ class PlotterWidget(QFrame):
         self.canvas.plot(sx, sy, 'r-.')
         self.canvas.plot(wx, wy, 'r-.')
 
-    def sectProp(self): # Returns the section properties from self.section
-        return self.section.prop
+    def sectProp(self): # Returns self.section
+        return self.section
 
 if __name__ == '__main__':
     import sys

@@ -24,6 +24,7 @@ Rectangle class
 
 class Rectangle:
     def __init__(self, refPt, dims, params, **kwargs): # define class variables
+        self.ID = "Rectangle"
         self.refPt = refPt # (x,y) tuple
         self.dims = dims # (B,H) dimension tuple
         self.params = params # material prop dictionary

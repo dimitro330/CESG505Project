@@ -31,6 +31,5 @@ class MainApplication(QFrame):
 
     def plt_btn_clicked(self,shapes): # send signal to plotter to plot section from input parts
         self.plotter.SectionPlot(shapes) # calls SectionPlot to read the shape input data and plot the section
-        prop = self.plotter.sectProp() # calculates the section's properties
-        self.propdisplay.display(prop) # displays the calculated properties in propdisplay
+        self.propdisplay.display(self.plotter.sectProp()) # displays the calculated properties in propdisplay
 

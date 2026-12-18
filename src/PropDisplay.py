@@ -25,8 +25,10 @@ class PropDisplay(QFrame): # Will be based on a QFrame
     def on_clicked(self): # exports the data to csv when button is pressed
         pass
 
-    def display(self, sectprop): # displays the section properties in the TextBrowser
+    def display(self, section): # displays the section properties in the TextBrowser
+        sectprop = section.prop # retrieve section properties
         prop = f"""
+Section Properties:
 Xc     = {sectprop["Xc"]:.3f}
 Yc     = {sectprop["Yc"]:.3f}
 EA     = {sectprop["EA"]:.3f}
@@ -36,7 +38,13 @@ EIxy   = {sectprop["EIxy"]:.3f}
 EI1    = {sectprop["EI1"]:.3f}
 EI2    = {sectprop["EI2"]:.3f}
 theta  = {sectprop["theta"]:.3f}
+Part Properties:
 """
+        # go through each part in the section to print individual part properties
+        i = 0
+        for s in section.shapes:
+
+
         self.propdisplay.setText(prop)
 
 if __name__ == '__main__': # test function
