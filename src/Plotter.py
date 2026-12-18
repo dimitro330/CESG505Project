@@ -14,7 +14,7 @@ class Plotter(QWidget):
         layout.addWidget(self._canvas)
 
     def plot(self, x, y, style='-', **kwargs):
-        self._ax.plot(x, y, style, c='blue',**kwargs)
+        self._ax.plot(x, y, style,**kwargs)
         self._ax.set_aspect('equal')
 
     def fill(self, x, y, style='-', **kwargs): # plot with a fill and border

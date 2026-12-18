@@ -1,4 +1,5 @@
 from PyQt6.QtWidgets import QFrame, QGridLayout, QMessageBox
+from math import sin, cos, tan
 
 from src.CrossSection import CrossSection
 from src.Plotter import *
@@ -33,7 +34,6 @@ class PlotterWidget(QFrame):
         self.canvas.clear() # clears the object's axes
         # call BuildCS() to build a CrossSection() object from shape_data and to plot
         self.BuildCS(shape_data)
-        #print(shape_data)
         self.canvas.redraw() # non-blocking canvas redraw
 
     def png_btn_clicked(self): # generates a png of the plotted figure when Export to PNG button is clicked
@@ -46,7 +46,6 @@ class PlotterWidget(QFrame):
         self.section = CrossSection("Section") # reset CrossSection() object
         i = 0
         for key, values in shape_data.items(): # go through each key to determine each shape and it's input and addPart to self.section
-
             s = values[0] # shape type
             # obtain (x,y) for refPt of each shape
             refPt = values[1].strip("()").split(",")
@@ -76,15 +75,66 @@ class PlotterWidget(QFrame):
                     dims = 0
                 else:
                     dims = float(dims[0]) # convert to a float
-                print(dims)
                 self.section.addPart(Circle(refPt,dims,param))
-            #self.section.shapes[i].draw() # create x & y-coordinate for each added shape
             self.canvas.fill(self.section.shapes[i].x, self.section.shapes[i].y) # plot the shape
-            self.canvas.plot(self.section.shapes[i].center()[0],self.section.shapes[i].center()[1],'x') # plot centroid of the shape
+            self.canvas.plot(self.section.shapes[i].center()[0],self.section.shapes[i].center()[1],'x',c='red') # plot centroid of the shape
             i += 1
+        self.section.section_properties() # calculates section property of final combined section
+        # plot centroid of the section
+        self.canvas.plot(self.section.prop["Xc"],self.section.prop["Yc"],'o',color='blue')
 
-    def sectProp(self): # calculates and returns the section properties from self.section
-        return self.section.section_properties()
+        # plotting the stiffest axis and the axis orthogonal to it of the cross-section that goes through the centroid
+        # find max and min x & y coordinates of the built cross-section
+        xmax = 0;
+        xmin = 0;
+        ymax = 0;
+        ymin = 0
+        for i in self.section.shapes:
+            mm = i.maxmin()  # saves tuple of max & min coordinates (xmax,xmin,ymax,ymin)
+            if mm[0] > xmax:  # updates cross-section xmax value if the part's xmax is larger
+                xmax = mm[0]
+            if mm[1] < xmin:  # updates cross-section xmin value if the part's xmin is smaller
+                xmin = mm[1]
+            if mm[2] > ymax:  # updates cross-section ymax value if the part's ymax is larger
+                ymax = mm[2]
+            if mm[3] < ymin:  # updates cross-section ymin value if the part's ymin is smaller
+                ymin = mm[3]
+
+        # creating coordinates for the strong axis
+        slope = tan(self.section.prop["theta"] * pi / 180)  # slope of axis (convert theta to radians)
+        if slope == 0:
+            sx = [xmin, xmax]
+            sy = [self.section.prop["Yc"], self.section.prop["Yc"]]
+            wx = [self.section.prop["Xc"], self.section.prop["Xc"]]
+            wy = [ymin, ymax]
+
+        else:
+            yint = self.section.prop["Yc"] - slope * self.section.prop["Xc"]  # b = y - m*x
+            xtest = (ymax - yint) / slope  # test using ymax
+            ytest = slope * xmax + yint  # test using xmax
+            if xtest > xmax or xtest < xmin:  # if x-value from ymax exceeds the max/min x-values, xmax & xmin controls
+                xtest = (ymin - yint) / slope
+                sx = [xmin, xmax]
+                sy = [slope * xmin + yint, slope * xmax + yint]
+            else:  # ymax & ymin controls
+                sx = [(ymin - yint) / slope, (ymax - yint) / slope]
+                sy = [ymin, ymax]
+            # creating coordinates for the weak axis (rotate 90 degrees)
+            slope = tan(self.section.prop["theta"] * pi / 180 + pi / 2)
+            yint = self.section.prop["Yc"] - slope * self.section.prop["Xc"]  # b = y - m*x
+            xtest = (ymax - yint) / slope  # test using ymax
+            if xtest > xmax or xtest < xmin:  # if x-value from ymax exceeds the max/min x-values, xmax & xmin controls
+                wx = [xmin, xmax]
+                wy = [slope * xmin + yint, slope * xmax + yint]
+            else:  # ymax & ymin controls
+                wx = [(ymin - yint) / slope, (ymax - yint) / slope]
+                wy = [ymin, ymax]
+        # plot the strong and orthogonal axis
+        self.canvas.plot(sx, sy, 'r-.')
+        self.canvas.plot(wx, wy, 'r-.')
+
+    def sectProp(self): # Returns the section properties from self.section
+        return self.section.prop
 
 if __name__ == '__main__':
     import sys

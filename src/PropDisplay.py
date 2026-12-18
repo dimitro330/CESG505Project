@@ -14,7 +14,7 @@ class PropDisplay(QFrame): # Will be based on a QFrame
 
     def initUI(self):
         self.propdisplay = QTextBrowser(self) # create the QTextBrowser to display the data
-        self.btn = QPushButton("Export to csv") # create a push button to export displayed data to a csv file
+        self.btn = QPushButton("Export to Excel") # create a push button to export displayed data to a csv file
         lyt = QVBoxLayout(self)
         lyt.addWidget(self.propdisplay) # QTextBrowser on top
         lyt.addWidget(self.btn) # export to csv button at the bottom
@@ -23,7 +23,6 @@ class PropDisplay(QFrame): # Will be based on a QFrame
         self.btn.clicked.connect(self.on_clicked)
     
     def on_clicked(self): # exports the data to csv when button is pressed
-        #print("clicked")
         pass
 
     def display(self, sectprop): # displays the section properties in the TextBrowser
