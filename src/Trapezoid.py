@@ -23,7 +23,7 @@ Trapezoid class
 '''
 
 class Trapezoid:
-    def __init__(self, refPt, dims, params, **kwargs): # define class variables
+    def __init__(self, refPt, dims, params): # define class variables
         self.ID = "Trapezoid"
         self.refPt = refPt # (x,y) tuple
         self.dims = dims # (A,B,H) dimension tuple
@@ -33,16 +33,6 @@ class Trapezoid:
         self.params = params # material prop dictionary
         self.x = [] # list of x-coordinates for plotting the shape
         self.y = [] # list of y-coordinates for plotting the shape
-        # designate class variable for plotting
-        if 'color' in kwargs:
-            self.color = kwargs['color']
-        else:
-            self.color = None # leave default border color as None
-        if 'fill' in kwargs:
-            self.fill = kwargs['fill']
-        else:
-            self.fill = 'cyan' # leave default fill color as cyan
-
 
     def center(self):
         x = self.refPt[0] + self.A/2 # x-coordinate of the center

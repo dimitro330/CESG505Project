@@ -22,22 +22,13 @@ Circle class
 '''
 
 class Circle:
-    def __init__(self, refPt, D, params, **kwargs): # define class variables
+    def __init__(self, refPt, D, params): # define class variables
         self.ID = "Circle"
         self.refPt = refPt # (x,y) tuple
         self.dims = D # diameter
         self.params = params # material prop dictionary
         self.x = []  # list of x-coordinates for plotting the shape
         self.y = []  # list of y-coordinates for plotting the shape
-        # designate class variable for plotting
-        if 'color' in kwargs:
-            self.color = kwargs['color']
-        else:
-            self.color = 'black' # leave default border color as black
-        if 'fill' in kwargs:
-            self.fill = kwargs['fill']
-        else:
-            self.fill = 'blue' # leave default fill color as blue
 
     def center(self):
         x = self.refPt[0] # x-coordinate of the center
