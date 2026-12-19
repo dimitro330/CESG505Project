@@ -54,7 +54,7 @@ class PlotterWidget(QFrame):
     def BuildCS(self,shape_data):
         self.section = CrossSection("Section") # reset CrossSection() object
         i = 0
-        for key, values in shape_data.items(): # go through each key to determine each shape and it's input and addPart to self.section
+        for values in shape_data: # go through each shape to determine each shape and it's input and addPart to self.section
             s = values[0] # shape type
             # obtain (x,y) for refPt of each shape
             refPt = values[1].strip("()").split(",")
@@ -126,8 +126,9 @@ class PlotterWidget(QFrame):
                     dims = (d, quad)  # convert to a tuple
                     self.section.addPart(QuarterCircle(refPt,dims,param))
 
-            self.canvas.fill(self.section.shapes[i].x, self.section.shapes[i].y) # plot the shape
-            self.canvas.plot(self.section.shapes[i].center()[0],self.section.shapes[i].center()[1],'x',c='red') # plot centroid of the shape
+            shapename = f"shape{i}"
+            self.canvas.fill(self.section.shapes[i].x, self.section.shapes[i].y,name=shapename) # plot the shape
+            #self.canvas.plot(self.section.shapes[i].center()[0],self.section.shapes[i].center()[1],'x',c='red') # plot centroid of the shape
             i += 1
         self.section.section_properties() # calculates section property of final combined section
         # plot centroid of the section

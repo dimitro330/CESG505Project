@@ -5,25 +5,14 @@ from PyQt6.QtCore import pyqtSignal
 
 class PropDisplay(QFrame): # Will be based on a QFrame
 
-    clicked = pyqtSignal()
-
     def __init__(self, parent=None):
         super().__init__(parent)
         self.initUI()
-        self.setConnections()
 
     def initUI(self):
-        self.propdisplay = QTextBrowser(self) # create the QTextBrowser to display the data
-        self.btn = QPushButton("Export to Excel") # create a push button to export displayed data to a csv file
+        self.propdisplay = QTextBrowser(self) # create the QTextBrowser to display the datae
         lyt = QVBoxLayout(self)
         lyt.addWidget(self.propdisplay) # QTextBrowser on top
-        lyt.addWidget(self.btn) # export to csv button at the bottom
-
-    def setConnections(self):
-        self.btn.clicked.connect(self.on_clicked)
-    
-    def on_clicked(self): # exports the data to csv when button is pressed
-        pass
 
     def display(self, section): # displays the section properties in the TextBrowser
         prop = f"""
@@ -56,7 +45,6 @@ EIxy   = {s.props["EIxy"]:.3f}
 
 """
             i += 1
-
         self.propdisplay.setText(prop)
 
 if __name__ == '__main__': # test function

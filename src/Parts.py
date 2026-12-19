@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import QWidget, QGridLayout, QPushButton, QLabel, QLineEdit, QComboBox
+from PyQt6.QtWidgets import QWidget, QGridLayout, QPushButton, QLabel, QLineEdit, QComboBox, QMessageBox
 from PyQt6.QtCore import pyqtSignal
 
 # This class object will be where the user can input each shape's parameters for the custom section.
@@ -7,7 +7,8 @@ from PyQt6.QtCore import pyqtSignal
 
 class Parts(QWidget):
 
-    pltsig = pyqtSignal(dict) # signal for when plot button is clicked
+    pltsig = pyqtSignal(list) # signal for when plot button is clicked
+    errsig = pyqtSignal() # signal if this widget gets an error
 
     def __init__(self, Shapnum=0, parent=None):
         super().__init__(parent)
@@ -67,24 +68,25 @@ class Parts(QWidget):
     def plt_btn_clicked(self): # function to emit pltsig when plot button is clicked. Also transmit a dictionary of all the input shapes. Also clears empty rows
         # scan each row to see if any empty rows need to be deleted
         for row in reversed(range(self.lyt.rowCount())):
-            print(row)
             if row not in (self.Shapnum+1, 0): # ignore the plot button row & header row
                 edit_item1 = self.lyt.itemAtPosition(row,1).widget().text().strip() # check the first QLineEdit
                 edit_item2 = self.lyt.itemAtPosition(row, 2).widget().text().strip()  # check the second QLineEdit
                 edit_item3 = self.lyt.itemAtPosition(row, 3).widget().text().strip()  # check the third QLineEdit
                 if not all([edit_item1, edit_item2, edit_item3]): # check if any QLineEdit is empty
-                    print("empty")
                     self.remove_and_shift(row) # call function that removes the row and shifts remaining rows
 
-        shapes = {} # dictionary of shapes
-        for i in range(self.Shapnum): # run through all available shape inputs
-            shape_name = "shape"+str(i)
-            shapes[shape_name] = [self.CB_Shape[i].currentText(), # store input data of each shape
+        self.shapes = []  # list of shapes
+        for i in range(self.Shapnum): # run through all available shape input
+            self.shapes.append([self.CB_Shape[i].currentText(), # store input data of each shape
                                   self.LE_refPt[i].text(),
                                   self.LE_dims[i].text(),
-                                  self.LE_param[i].text()]
+                                  self.LE_param[i].text()])
 
-        self.pltsig.emit(shapes) # emit pltsig with dictionary of shapes
+        if not self.shapes: # if self.shapes is empty emit errsig
+            self.errsig.emit()
+        else: # emit pltsig for everything else
+            self.pltsig.emit(self.shapes)
+
 
     def remove_and_shift(self,target_row): # removes the input target row and shifts remaining rows
         rows = self.lyt.rowCount()
@@ -95,6 +97,7 @@ class Parts(QWidget):
         del self.LE_refPt[target_row-1]
         del self.LE_dims[target_row-1]
         del self.LE_param[target_row-1]
+        del self.clr_btn[target_row-1]
 
         # Remove and delete widgets in target_row
         for col in range(cols): # go through each widget in the row
@@ -102,6 +105,17 @@ class Parts(QWidget):
             self.lyt.removeWidget(item) # removes the widget
             item.deleteLater() # delete widget from the layout
         self.Shapnum -= 1
+
+        # Shift all widgets below target_row upward by 1
+        for r in range(target_row + 1, rows):
+            for col in range(cols):
+                item = self.lyt.itemAtPosition(r, col)
+                if item is not None:
+                    widget = item.widget()
+                    if widget is not None:
+                        self.lyt.removeWidget(widget)
+                        self.lyt.addWidget(widget, r - 1, col)
+        self.createConnections()
 
 if __name__ == '__main__': # widget test function
     import sys

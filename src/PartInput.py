@@ -8,7 +8,7 @@ from Parts import *
 
 class PartInput(QWidget):
 
-    pltsig = pyqtSignal(dict) # signal for when plot button from Parts() is clicked. Emits a dict as well
+    pltsig = pyqtSignal(list) # signal for when plot button from Parts() is clicked. Emits a dict as well
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -34,6 +34,7 @@ class PartInput(QWidget):
     def createConnections(self): # create any button connections
         self.ok_btn.clicked.connect(self.ok_btn_clicked) # when OK button is clicked
         self.Parts.pltsig.connect(self.plt_btn_clicked) # when plot button from Parts() is clicked
+        self.Parts.errsig.connect(self.reset_clicked) # runs reset if it receives an error signal
     
     def ok_btn_clicked(self): # check number of shapes input and resets the Parts widget
         try:
@@ -62,7 +63,11 @@ class PartInput(QWidget):
 
     def plt_btn_clicked(self,shapes): # emit signal to MainApplication for when plot button from Parts() is clicked. Also receives the dictionary of shapes
         self.pltsig.emit(shapes)
-    
+
+    def reset_clicked(self): # resets Shapnum to 0
+        print("error")
+        self.Shapnum = 0
+
 if __name__ == '__main__': # widget test function
     import sys
     from PyQt6.QtWidgets import QApplication
